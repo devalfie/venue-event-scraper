@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  scraper:
+    build: .
+    command: ["python", "scrape_runner.py", "--loop"]
+    restart: unless-stopped
+    environment:
+      - OUTPUT_DIR=/app/data
+      - SCRAPER_CONCURRENCY=8
+      - SCRAPE_INTERVAL_HOURS=6
+      - LOG_LEVEL=INFO
+    volumes:
+      - venue_data:/app/data
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib; import sys; p=pathlib.Path('/app/data/venue_events.db'); sys.exit(0 if p.exists() else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  api:
+    build: .
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    environment:
+      - OUTPUT_DIR=/app/data
+      - API_KEY=${API_KEY:?Set API_KEY before starting the API}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - venue_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  venue_data:

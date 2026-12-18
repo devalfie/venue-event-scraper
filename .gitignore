@@ -1,0 +1,28 @@
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environments and editor files
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Local logs and temporary backups
+*.log
+*.bak
+*.tmp
+
+# Generated Python coverage output
+.coverage
+htmlcov/
+
+# Scraped output (generated)
+data/*.db
+data/*.db-*
+data/*.json
+data/*.csv
+data/*.ics

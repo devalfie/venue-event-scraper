@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venue Event Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="kicker">SQLite event review</p>
+        <h1>Venue events</h1>
+        <p id="run-status" class="muted">Loading current database...</p>
+      </div>
+      <div class="controls">
+        <input id="api-key" type="password" placeholder="API key if required" autocomplete="off">
+        <button id="refresh" class="secondary">Refresh</button>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Review summary">
+      <div><span id="pending-count">0</span><small>pending</small></div>
+      <div><span id="approved-count">0</span><small>approved</small></div>
+      <div><span id="rejected-count">0</span><small>wrong</small></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search title, venue, or link">
+      <select id="status">
+        <option value="pending">Pending review</option>
+        <option value="approved">Confirmed</option>
+        <option value="rejected">Wrong</option>
+        <option value="">All statuses</option>
+      </select>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="events" class="events" aria-live="polite"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
